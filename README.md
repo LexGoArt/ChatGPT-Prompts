@@ -29,4 +29,5 @@ I choose idea No. [number]. Help craft a complete post: give 3‑5 angles; prov
 ✦ [Confession Prompt for Self Review](confession-prompt.md)
 ✦ [Confession Self Audit Method](confession-self-audit.md)
 ✦ [Resume Template Adaptation Prompt](resume-template-adaptation.md)
+✦ [Как использовать шаблон резюме (RU)](resume-template-step-by-step-ru.md)
 
