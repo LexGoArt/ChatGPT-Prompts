@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV — Alex Gonczarewski</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --ink: #1f2328;
+      --muted: #646b74;
+      --line: #d3d8df;
+      --hero: #2f333a;
+      --gold: #be8a4b;
+      --paper: #fff;
+      --bg: #eef1f5;
+      --orange: #f58a2d;
+      --red: #d4494f;
+      --santander: #de1a21;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Montserrat', Arial, Helvetica, sans-serif;
+      line-height: 1.32;
+    }
+
+    body { padding: 24px; }
+
+    .cv {
+      width: 820px;
+      margin: 0 auto;
+      background: var(--paper);
+      border: 1px solid #d9dee5;
+      box-shadow: 0 8px 28px rgba(0,0,0,.08);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 170px 1fr;
+      min-height: 165px;
+    }
+
+    .photo {
+      background: linear-gradient(135deg, #d8dadf, #aeb3bb);
+      position: relative;
+      overflow: hidden;
+      border-right: 1px solid #c1c6ce;
+    }
+
+    .photo::before {
+      content: "";
+      position: absolute;
+      inset: 16px 26px 30px;
+      border-radius: 120px 120px 25px 25px;
+      background: radial-gradient(circle at 50% 30%, #5e6168 0, #3d424a 50%, #2d3137 100%);
+      opacity: .28;
+    }
+
+    .photo::after {
+      content: "PHOTO";
+      position: absolute;
+      left: 50%;
+      bottom: 9px;
+      transform: translateX(-50%);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      color: rgba(255,255,255,.95);
+      border: 1px solid rgba(255,255,255,.5);
+      padding: 3px 7px;
+    }
+
+    .hero-right {
+      background: var(--hero);
+      color: #fff;
+      padding: 20px 26px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .hero-right h1 {
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      font-size: 34px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .signature {
+      margin: -2px 0 2px;
+      color: var(--gold);
+      font-family: "Brush Script MT", "Segoe Script", cursive;
+      font-size: 36px;
+      line-height: .9;
+      letter-spacing: .01em;
+    }
+
+    .contacts {
+      font-size: 11px;
+      color: #c9ced8;
+      letter-spacing: .02em;
+    }
+
+    .section {
+      border-top: 1px solid var(--line);
+      padding: 11px 22px 7px;
+    }
+
+    h2 {
+      margin: 0 0 7px;
+      text-transform: uppercase;
+      font-size: 22px;
+      letter-spacing: .05em;
+      font-weight: 700;
+    }
+
+    p { margin: 0 0 7px; }
+
+    .about {
+      font-size: 12.8px;
+      color: #353a42;
+    }
+
+    .skills {
+      font-size: 11.5px;
+      color: #2e333a;
+      line-height: 1.35;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 116px 1fr;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .years {
+      font-size: 12.5px;
+      color: #6a7078;
+      font-weight: 700;
+      padding-top: 2px;
+    }
+
+    .company {
+      margin: 0;
+      line-height: .95;
+      font-size: 35px;
+      font-weight: 800;
+      letter-spacing: -.01em;
+    }
+
+    .allegro { color: var(--orange); }
+    .impreza { color: #3d3f44; font-size: 29px; }
+    .aura { color: var(--red); font-size: 29px; }
+    .santander { color: var(--santander); font-size: 31px; }
+    .ispot { color: #111; font-size: 31px; }
+    .designs { color: #555b62; font-size: 31px; }
+
+    .role {
+      margin: 4px 0 6px;
+      font-size: 11.8px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #2d3138;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 16px;
+    }
+
+    li {
+      font-size: 11.5px;
+      color: #2f343c;
+      margin: 2px 0;
+    }
+
+    .edu-grid, .ach-grid {
+      display: grid;
+      grid-template-columns: 108px 1fr;
+      gap: 6px 10px;
+      margin-bottom: 8px;
+    }
+
+    .year {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+      padding-top: 1px;
+    }
+
+    .line {
+      font-size: 11.5px;
+      color: #30353c;
+    }
+
+    .line strong {
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .bottom {
+      border-top: 1px solid var(--line);
+      margin-top: 8px;
+      padding-top: 10px;
+      display: grid;
+      grid-template-columns: 1.35fr .95fr .85fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .bottom h3 {
+      margin: 0 0 7px;
+      text-transform: uppercase;
+      font-size: 17px;
+      letter-spacing: .03em;
+      font-weight: 700;
+      min-height: 22px;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .licenses {
+      margin: 0;
+      padding-left: 14px;
+    }
+
+    .licenses li {
+      margin: 2px 0;
+      font-size: 11.6px;
+    }
+
+    .lang {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: -1px;
+    }
+
+    .lang td {
+      font-size: 11.6px;
+      padding: 2px 0;
+      border-bottom: 1px dotted #d5dae1;
+    }
+
+    .lang td:nth-child(2) {
+      width: 28px;
+      text-align: center;
+      color: #5e656f;
+    }
+
+    .lang td:last-child {
+      width: 35px;
+      text-align: right;
+      font-style: italic;
+      color: #1f2328;
+    }
+
+    .qr-wrap {
+      margin-top: 0;
+      width: 112px;
+      height: 112px;
+      border: 5px solid #000;
+      background:
+        linear-gradient(90deg, #000 10px, transparent 10px) 0 0/20px 20px,
+        linear-gradient(#000 10px, transparent 10px) 0 0/20px 20px,
+        linear-gradient(90deg, transparent 10px, #000 10px 20px, transparent 20px) 10px 10px/20px 20px,
+        #fff;
+      image-rendering: pixelated;
+    }
+
+    .consent {
+      border-top: 1px solid var(--line);
+      margin-top: 10px;
+      padding-top: 7px;
+      font-size: 9.2px;
+      color: #7a8088;
+      line-height: 1.28;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+
+      .cv {
+        width: 100%;
+        border: none;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="cv" contenteditable="true" spellcheck="false">
+    <header class="hero">
+      <div class="photo" aria-label="Miejsce na zdjęcie"></div>
+      <div class="hero-right">
+        <h1>Project Manager</h1>
+        <div class="signature">Alex Gonczarewski</div>
+        <div class="contacts">LinkedIn: goncharevski • +48 576 121 257 • TG: @lexgo • GitHub: LexGoArt</div>
+      </div>
+    </header>
+
+    <section class="section">
+      <h2>O mnie</h2>
+      <p class="about">Zwiększyłem roczne przychody z <strong>400 000 PLN</strong> do <strong>3 500 000 PLN</strong> poprzez skalowanie projektów i ekspansję biznesu z Polskiego rynku na 6 krajów Europy, powiększając zespoły z <strong>30 do 250 pracowników</strong>, budując modele operacyjne w sektorze digital, branż kreatywnych i eventów wdrażając nowoczesne metodologie biznesowe oraz nowe narzędzia AI.</p>
+    </section>
+
+    <section class="section">
+      <h2>Soft Skills</h2>
+      <p class="skills">Agile | Scrum | Kanban | PMBOK | PRINCE2 | Roadmap Planning | Product Strategy | Risk &amp; Issue Management | Budget Management | KPI &amp; ROI | Change Management | Governance | RACI | Quality Assurance (QA) | Stakeholder Management | Cross-functional Leadership | Scope Management | Operational Excellence | VIP Client Management | Conflict Resolution | Team Leadership | Process Optimization | International Project Delivery | End-to-End Execution | Strategic Communication</p>
+    </section>
+
+    <section class="section">
+      <h2>Hard Skills</h2>
+      <p class="skills">Jira | Confluence | Asana | Trello | MS Project | Gantt Chart | Bitrix24 | Notion | Slack | Teams | Google Workspace | MS Office (Excel, Word) | Figma | Miro | Photoshop | Illustrator | SketchUp | Premiere Pro | CapCut | HTML/CSS | Python | JavaScript | Salesforce | Google Analytics | Google Ads | AdRoll | ChatGPT | Midjourney | RunwayML | ElevenLabs</p>
+    </section>
+
+    <section class="section">
+      <h2>Doświadczenie</h2>
+
+      <article class="timeline-item">
+        <div class="years">2025-obecnie</div>
+        <div>
+          <h3 class="company allegro">allegro</h3>
+          <div class="role">Head of Project Management</div>
+          <ul>
+            <li>Zarządzam portfelem digital w e-commerce: koordynuję zespoły (60+ osób), dbając o cykle wydawnicze i Time-to-Market w warunkach równoległego prowadzenia procesów deweloperskich.</li>
+            <li>Automatyzuję rutynę operacyjną narzędziami AI w projektach B2B/B2C, co przyspieszyło przygotowanie dokumentacji i analityki, uwalniając cenne zasoby i potencjał całego zespołu.</li>
+            <li>Zapewniam ekspansję modelu B2B na rynki Europy: zrealizowałem strategię GTM i Roadmapę rozwoju, zarządzając ryzykiem i terminami wg międzynarodowego standardu zarządzania PRINCE2.</li>
+            <li>Redukuję ryzyko wdrażania zbędnych funkcji poprzez Product Discovery: waliduję hipotezy na bazie CustDev, analizy CJM i konkurencji przed etapem przekazania zadań do developmentu.</li>
+            <li>Optymalizowałem zarządzanie backlogiem: wdrożyłem priorytetyzację M-S-C-W i WSJF, co pozwoliło zespołom skupić się na zadaniach o maksymalnym wpływie biznesowym dla całej organizacji.</li>
+            <li>Zbudowałem spójny ekosystem dostarczania produktów: synchronizuję pracę zespołów in-house i vendorów, wdrażając bazę wiedzy oraz kontrolę jakości poprzez twarde standardy DoR i DoD.</li>
+            <li>Stworzyłem system raportowania dla C-level: wdrażając macierz KPI oraz rejestr ryzyk RAID, zapewniając zarządowi solidną bazę do podejmowania strategicznych decyzji biznesowych.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="timeline-item">
+        <div class="years">2022-2025</div>
+        <div>
+          <h3 class="company"><span class="impreza">IMPREZA</span> &amp; <span class="aura">AURA CLUB</span></h3>
+          <div class="role">Project Manager</div>
+          <ul>
+            <li>Uruchomiłem i rozwinąłem nowe kierunki eventowe w 6 krajach Europy, budując operacje od zera, standaryzując procesy i tworząc modele pracy, które funkcjonują tam na stałe.</li>
+            <li>Otworzyłem klub AURA w Warszawie „pod klucz”, przygotowując model operacyjny, procesy, strukturę zespołu i procedury, koordynując rekrutację, logistykę oraz pełny start komercyjny projektu.</li>
+            <li>Koordynowałem złożone, międzynarodowe projekty eventowe, odpowiadając za logistykę, produkcję techniczną, bezpieczeństwo, komunikację i governance, z zespołami cross-functional.</li>
+            <li>Zarządzałem zespołem 70+ osób (produkcja, technika, marketing, logistyka), dbając o strukturę ról (RACI), motywację, kamienie milowe oraz terminową realizację kluczowych działań projektowych.</li>
+            <li>Nadzorowałem współpracę z 150+ kontrahentami i partnerami, prowadząc negocjacje, zawierając umowy i zarządzając relacjami ze stakeholderami (kluby, sponsorzy, dostawcy usług technicznych).</li>
+            <li>Prowadziłem koncepcję wizualną i techniczną tras koncertowych dla gwiazd (Tina Karol, Quest Pistols, Dora, Dorofeeva, NK, KDK, Kenzov), zapewniając spójność brandingu, CX oraz wysokich standardów.</li>
+            <li>Zarządzałem budżetami do 500 000 PLN, prowadząc budget controlling, optymalizację kosztów oraz analizę ROI; zredukowałem koszty operacyjne o 10-25% przy utrzymaniu jakości i KPI projektowych.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="timeline-item">
+        <div class="years">2020-2022</div>
+        <div>
+          <h3 class="company santander">Santander</h3>
+          <div class="role">Prywatny Asystent Bankiera</div>
+          <ul>
+            <li>Wdrożyłem system CRM Bitrix24, automatyzując obsługę zapytań klientów, redukując duplikację zadań i usprawniając wewnętrzny przepływ informacji.</li>
+            <li>Obsługiwałem klientów HNW (5M+ PLN), w tym dokumenty, raporty oraz korespondencję biznesową.</li>
+            <li>Analizowałem portfele inwestycyjne, dostarczając raporty i podsumowania operacyjne dla bankiera.</li>
+            <li>Organizowałem podróże i wydarzenia VIP, w tym logistykę, rezerwacje i budżety do 80 000 PLN.</li>
+            <li>Koordynowałem procesy wewnętrzne, obejmujące obieg dokumentów, compliance i archiwizację.</li>
+            <li>Zarządzałem wsparciem operacyjnym, rozwiązując zgłoszenia klientów i wspierając administrację.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="timeline-item">
+        <div class="years">2018-2020</div>
+        <div>
+          <h3 class="company ispot"> iSpot</h3>
+          <div class="role">Visual Merchandiser &amp; Apple Specialist</div>
+          <ul>
+            <li>Zarządzałem wizualnym standardem 13 sklepów Apple, wdrażając wytyczne brandowe i ekspozycje.</li>
+            <li>Realizowałem kampanie sezonowe, koordynując layouty i UX ekspozycji zgodnie z Apple Guidelines.</li>
+            <li>Aktualizowałem witryny i strefy produktowe, optymalizując prezentację urządzeń sprzedażowych.</li>
+            <li>Współpracowałem z działem sprzedaży i marketingu, zapewniając spójność komunikacji operacyjnej.</li>
+            <li>Szkoliłem nowych pracowników ze standardów Apple, ekspozycji oraz procedur operacyjnych.</li>
+            <li>Wprowadzałem nowe urządzenia na rynek, przygotowując demo-stoiska i konfiguracje sprzętu.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="timeline-item">
+        <div class="years">2017-obecnie</div>
+        <div>
+          <h3 class="company designs">99designs</h3>
+          <div class="role">Freelance &amp; Creative Collaborations</div>
+          <ul>
+            <li>Tworzyłem ilustracje i kolekcje cyfrowe dla dynamicznych marek NFT i sklepów internetowych.</li>
+            <li>Projektowałem UI/UX i materiały wizualne dla zespołów iGaming oraz produktów cyfrowych.</li>
+            <li>Projektowałem okładki książek dla «Vydavnytstvo» i «Artbooks», sprzedawanych w całej Europie.</li>
+            <li>Tworzyłem grafiki do kampanii reklamowych dla Owlcat Games i linii produktów SFD.</li>
+            <li>Tworzyłem wizualizacje AI oraz materiały 3D przy użyciu narzędzi Midjourney, Firefly i Blender.</li>
+            <li>Przygotowywałem materiały cyfrowe i drukowane dla klientów z UE i krajów WNP.</li>
+            <li>Doradzałem zespołom w zakresie integracji AI w celu przyspieszenia procesów projektowych.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <section class="section">
+      <h2>Edukacja &amp; Kursy &amp; Szkolenia</h2>
+      <div class="edu-grid">
+        <div class="year">2025-2026</div><div class="line"><strong>Google Cloud</strong> - Google Project Management - <strong>Specialization</strong></div>
+        <div class="year">2024-2025</div><div class="line"><strong>Vanderbilt University</strong> - Prompt Engineering Specialization - <strong>Courses</strong></div>
+        <div class="year">2023-2024</div><div class="line"><strong>IBM Digital Group</strong> - Generative AI: Prompt Engineering - <strong>Specialization</strong></div>
+        <div class="year">2022-2023</div><div class="line"><strong>Google Cloud</strong> - Large Language Models - <strong>Courses</strong></div>
+        <div class="year">2017-2022</div><div class="line"><strong>Academy of Fine Arts, W. Strzemiński</strong> - Computer Graphics - <strong>Master of Science</strong></div>
+        <div class="year">2016-2017</div><div class="line"><strong>Step IP Academy</strong> - Computer Graphics - <strong>Specifications</strong></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Osiągnięcia</h2>
+      <div class="ach-grid">
+        <div class="year">2025</div><div class="line">Otwarcie klubu AURA w Warszawie: pod klucz, budżet 500 000 PLN, zwrot z inwestycji w 3 miesiące.</div>
+        <div class="year">2023-2025</div><div class="line">Skalowanie biznesu z Polski na 6 krajów Europy, budowa procesów i partnerstw strategicznych.</div>
+        <div class="year">2023-2025</div><div class="line">Wzrost rocznych przychodów z 400k do 3.5M PLN dzięki nowym metodologiom oraz optymalizacji.</div>
+        <div class="year">2023-2025</div><div class="line">Współpraca z Gwiazdami: koordynacja tras koncertowych topowych artystów w 6 krajach Europy.</div>
+        <div class="year">2022</div><div class="line">TikTok 900k+: stworzenie wirusowego konta, gdzie filmy osiągają ponad 30M+ wyświetleń.</div>
+        <div class="year">2021</div><div class="line">Best Logo Award: logotyp Owlcat Games został wyróżniony na Global Branding Event.</div>
+        <div class="year">2020</div><div class="line">Expo 2022: współtworzenie brandingu i stref kulturowych z miejskim zespołem projektowym.</div>
+        <div class="year">2018</div><div class="line">Juwenalia Łódź: wygrany krajowy przetarg na projekt logo dla miejskiego festiwalu mediów.</div>
+      </div>
+
+      <div class="bottom">
+        <div>
+          <h3>Uprawnienia</h3>
+          <ul class="licenses">
+            <li>Licencja na broń palną sportową</li>
+            <li>Certyfikat spadochronowy (Static Line)</li>
+            <li>Certyfikat nurkowy (SSI OWD)</li>
+            <li>Prawo jazdy kat. B</li>
+            <li>Licencja pilota turystycznego (PPL-A)</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Języki</h3>
+          <table class="lang" aria-label="Tabela języków">
+            <tr><td>Polski</td><td>—</td><td>C1</td></tr>
+            <tr><td>Rosyjski</td><td>—</td><td>C1</td></tr>
+            <tr><td>Angielski</td><td>—</td><td>B2</td></tr>
+            <tr><td>Ukraiński</td><td>—</td><td>C1</td></tr>
+            <tr><td>Niemiecki</td><td>—</td><td>A1</td></tr>
+          </table>
+        </div>
+
+        <div>
+          <h3>Portfolio</h3>
+          <div class="qr-wrap" aria-label="Miejsce na QR kod"></div>
+        </div>
+      </div>
+
+      <p class="consent">Wyrażam zgodę na przetwarzanie moich danych osobowych dla potrzeb niezbędnych do realizacji procesu rekrutacji (zgodnie z ustawą z dnia 10 maja 2018 roku o ochronie danych osobowych (Dz. Ustaw z 2018, poz. 1000) oraz zgodnie z Rozporządzeniem Parlamentu Europejskiego i Rady (UE) 2016/679 z dnia 27 kwietnia 2016 r. w sprawie ochrony osób fizycznych w związku z przetwarzaniem danych osobowych i w sprawie swobodnego przepływu takich danych oraz uchylenia dyrektywy 95/46/WE (RODO).)</p>
+    </section>
+  </main>
+</body>
+</html>
